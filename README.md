@@ -17,6 +17,12 @@ firebase deploy --only functions,firestore
 
 중간에 `TEACHER_EMAILS`를 물어보면 관리자 화면에 로그인할 이메일을 적습니다(여러 명이면 쉼표로 구분).
 
+휴대폰에서는 [Cloud Shell](https://shell.cloud.google.com/?show=terminal)에 이 한 줄을 붙여 넣습니다(레포가 공개여야 합니다).
+
+```
+cd ~; git clone https://github.com/hoseong911/class-finder; git -C class-finder pull; bash class-finder/tools/deploy.sh
+```
+
 ## 쓰는 순서
 
 1. 관리자 화면 [엑셀 올리기]에서 반편성 엑셀을 고르고, 칸이 맞는지 본 다음 올립니다.
