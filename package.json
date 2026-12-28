@@ -1,0 +1,11 @@
+{
+  "name": "class-finder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fake": "node tools/fake.mjs",
+    "test": "node --test test/unit.test.mjs",
+    "test:server": "firebase emulators:exec --project demo-class-finder --only auth,firestore,functions \"node --test test/server.test.mjs\"",
+    "local": "firebase emulators:exec --project demo-class-finder --only auth,firestore,functions \"node tools/local.mjs\""
+  }
+}

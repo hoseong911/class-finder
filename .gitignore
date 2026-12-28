@@ -1,0 +1,10 @@
+node_modules/
+*.log
+.firebase/
+# 선생님 이메일이 들어가는 파일
+functions/.env*
+!functions/.env.demo-class-finder
+# 실제 명단이 실수로 올라가지 않게 엑셀은 통째로 막는다
+*.xlsx
+*.xls
+*.csv

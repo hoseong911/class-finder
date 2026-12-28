@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>반편성 조회</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="finder">
+<main>
+  <section id="wait"><h1>반편성 조회</h1><p class="notice" id="notice" role="status">불러오는 중입니다.</p></section>
+
+  <section id="ask" hidden>
+    <h1>반편성 조회</h1>
+    <form id="form" autocomplete="off" novalidate>
+      <div><label class="lb" for="birth">생년월일 8자리</label>
+        <input class="in" id="birth" inputmode="numeric" maxlength="8" placeholder="20120305"></div>
+      <div><label class="lb" for="name">이름</label>
+        <input class="in" id="name" maxlength="30" spellcheck="false"></div>
+      <div><label class="lb" for="code">조회 코드 6자리</label>
+        <input class="in" id="code" inputmode="numeric" maxlength="7"></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn main" id="go">조회하기</button>
+    </form>
+  </section>
+
+  <section id="result" class="result" hidden>
+    <p class="who" id="who"></p>
+    <p class="seat" id="seat" tabindex="-1"></p>
+    <button class="btn" id="done">닫기</button>
+  </section>
+</main>
+<script type="module" src="index.js?v=20261228a"></script>
+</body>
+</html>

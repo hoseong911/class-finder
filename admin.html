@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>반편성 조회 - 관리자 모드</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form class="login" id="login" hidden>
+  <h1>반편성 조회 관리자</h1>
+  <div><label class="lb" for="email">이메일</label><input class="in" id="email" type="email" autocomplete="username"></div>
+  <div><label class="lb" for="pw">비밀번호</label><input class="in" id="pw" type="password" autocomplete="current-password"></div>
+  <p class="err" id="loginErr" role="alert"></p>
+  <button class="btn main">로그인</button>
+</form>
+
+<div class="admin" id="admin" hidden>
+  <header><h1>반편성 조회</h1><button class="btn" id="logout">로그아웃</button></header>
+  <div class="now" id="now"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="list">명단</button>
+    <button role="tab" data-tab="upload">엑셀 올리기</button>
+    <button role="tab" data-tab="period">조회 기간</button>
+  </div>
+
+  <section id="list">
+    <div class="bar">
+      <input class="in" id="q" placeholder="이름 검색" aria-label="이름 검색">
+      <label class="check"><input type="checkbox" id="unseen">아직 조회 안 한 학생만</label>
+      <button class="btn" id="reload">새로고침</button>
+      <button class="btn main" id="print">쪽지 인쇄</button>
+    </div>
+    <div id="table"></div>
+  </section>
+
+  <section id="upload" hidden>
+    <div class="center" style="margin-top:0"><label class="btn main" style="display:grid;place-items:center">엑셀 파일 고르기
+      <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></label></div>
+    <div id="mapping"></div>
+  </section>
+
+  <section id="period" hidden>
+    <form class="period" id="periodForm">
+      <div><label class="lb" for="openAt">조회 시작</label><input class="in" type="datetime-local" id="openAt" required></div>
+      <div><label class="lb" for="closeAt">조회 끝</label><input class="in" type="datetime-local" id="closeAt" required></div>
+      <button class="btn main">저장</button>
+    </form>
+    <div class="wipe"><p id="wipeInfo"></p><button class="btn danger" id="wipe">명단 지금 지우기</button></div>
+  </section>
+</div>
+
+<dialog id="ask"><p id="askText"></p><div class="center">
+  <button class="btn" id="askNo">취소</button><button class="btn main" id="askYes">확인</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="slips"></div>
+<script src="vendor/xlsx.full.min.js"></script>
+<script type="module" src="admin.js?v=20261228a"></script>
+</body>
+</html>
